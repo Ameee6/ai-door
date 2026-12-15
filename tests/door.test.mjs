@@ -174,3 +174,24 @@ test("the Netlify function is read-only and has a per-address rate limit", () =>
   assert.ok(config.path.includes("/llms.txt"));
   assert.ok(config.rateLimit.windowLimit > 0);
 });
+
+test("the gate turns away every crawler robots.txt names, from results only, and nobody else", async () => {
+  const robots = await readFile(new URL("../public/robots.txt", import.meta.url), "utf8");
+  const { default: gate, config: gateConfig } = await import("../netlify/edge-functions/crawlers.js");
+  const names = new RegExp(gateConfig.header["user-agent"]);
+
+  // These two are opt-out words for robots.txt, not names a visitor shows up with.
+  const optOuts = ["Google-Extended", "Applebot-Extended", "*"];
+  const listed = [...robots.matchAll(/^User-agent: (.+)$/gm)].map((m) => m[1]).filter((n) => !optOuts.includes(n));
+  assert.ok(listed.length > 20);
+  for (const name of listed) assert.ok(names.test(`Mozilla/5.0 (compatible; ${name}/1.0)`), name);
+
+  for (const agent of ["ChatGPT-User/1.0", "Claude-User/1.0", "Perplexity-User/1.0", "meta-externalfetcher/1.1", "Mozilla/5.0 (iPhone) Safari/604.1", "curl/8.14.1"]) {
+    assert.ok(!names.test(agent), agent);
+  }
+  const visit = (path) => gate(new Request(`${ORIGIN}${path}`));
+  for (const path of ["/door/events/00001/today", "/door/listings/00001", "/door/place/00001,00002"]) {
+    assert.equal((await visit(path)).status, 403, path);
+  }
+  assert.equal(await visit("/door/place/00001"), undefined, "one place's page passes through to the door");
+});

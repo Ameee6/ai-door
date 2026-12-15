@@ -44,6 +44,7 @@ The demo is a made-up town called Millbrook.
 | `site.js` | Your site: words, rules, and the three functions that fetch your data. |
 | `public/robots.txt` | Lets assistants helping a person read everything, and asks bulk crawlers to skip the results. |
 | `netlify/functions/door.mjs` | Serves it on Netlify, with a limit per visitor. |
+| `netlify/edge-functions/crawlers.js` | On Netlify, turns away bulk crawlers that open results anyway. Assistants and people never pass through it. |
 | `dev.mjs` | Runs it on your own computer. |
 
 ## What we learned building it
@@ -51,7 +52,7 @@ The demo is a made-up town called Millbrook.
 - **Write every link out in full.** Some assistants only open links they've already seen. A page of ready-made links for each place is what lets them search at all.
 - **Use the community's clock.** Servers often run on UTC, where "today" turns into tomorrow in the middle of the afternoon.
 - **Keep posted text on one line.** Otherwise someone's event description can start a heading of its own and pass for your instructions. Don't repeat a bad address back to the reader either, for the same reason.
-- **Crawlers arrive fast.** An AI company's crawler found Zip's door within about an hour of launch and followed every link. Have your `robots.txt` in place first. Many free hosting plans count each page a function builds, so know your plan's limit and what happens when you reach it. If your main site shares the account, they share the limit.
+- **Crawlers arrive fast.** An AI company's crawler found Zip's door within about an hour of launch and followed every link. Have your `robots.txt` in place first, but a crawler can take a day to notice a change to it, which is why there's a gate as well. Many free hosting plans count each page a function builds, so know your plan's limit and what happens when you reach it. If your main site shares the account, they share the limit.
 - **Small pages protect people.** There's no page that lists everything, and each shows at most 10 results. A copied directory makes small, informal sellers easy to target.
 
 ## What it can't promise
