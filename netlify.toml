@@ -1,0 +1,7 @@
+# The function serves the door; public/ holds robots.txt and anything else static.
+[build]
+  publish = "public"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
