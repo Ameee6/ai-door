@@ -24,6 +24,7 @@ User-agent: Googlebot
 User-agent: GoogleOther
 User-agent: GPTBot
 User-agent: ImagesiftBot
+User-agent: meta-externalads
 User-agent: meta-externalagent
 User-agent: meta-webindexer
 User-agent: MJ12bot

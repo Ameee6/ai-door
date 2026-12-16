@@ -8,7 +8,7 @@
 const CRAWLERS = [
   "AhrefsBot", "Amazonbot", "Applebot", "Baiduspider", "bingbot", "Bytespider", "CCBot", "ClaudeBot",
   "Claude-SearchBot", "cohere-training-data-crawler", "DataForSeoBot", "Diffbot", "Google-CloudVertexBot",
-  "Googlebot", "GoogleOther", "GPTBot", "ImagesiftBot", "[Mm]eta-[Ee]xternal[Aa]gent", "[Mm]eta-[Ww]eb[Ii]ndexer",
+  "Googlebot", "GoogleOther", "GPTBot", "ImagesiftBot", "[Mm]eta-[Ee]xternal[Aa]ds", "[Mm]eta-[Ee]xternal[Aa]gent", "[Mm]eta-[Ww]eb[Ii]ndexer",
   "MJ12bot", "OAI-SearchBot", "omgili", "PerplexityBot", "PetalBot", "SemrushBot", "Timpibot", "YandexBot",
 ];
 
